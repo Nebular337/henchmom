@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Exercises · Mission get mum hench</title>
+  <link rel="icon" type="image/webp" href="assets/00.webp">
+  <style>
+    :root {
+      color-scheme: light;
+      --pink: #ff66c4;
+      --purple: #801792;
+      --ink: #161216;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #fcf5f9; color: var(--ink); }
+    .poster { position: relative; width: min(100%, 780px); margin: 0 auto; background: white; box-shadow: 0 3px 24px #40192e12; }
+    .poster-art { width: 100%; height: auto; display: block; }
+    .mobile-art, .drawing { display: none; }
+    .accessible, .section-title, .copy, .footer-copy {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .video-link {
+      color: inherit; text-decoration: none; border-radius: 12px; cursor: pointer;
+      -webkit-tap-highlight-color: #ff66c42b;
+    }
+    .video-link:focus-visible {
+      outline: 3px solid var(--purple); outline-offset: -3px;
+      background-color: #ff66c411;
+    }
+    @media (hover: hover) {
+      .video-link:hover { box-shadow: inset 0 0 0 2px #8f1eae77; background-color: #ff66c40c; }
+      .video-link:hover .play, .video-link:hover .bench-label { color: white; background: var(--purple); }
+    }
+    .bench { position: absolute; left: 20.4%; top: 13%; width: 22%; height: 13.45%; }
+    .bench-label, .play {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--purple); border: 1px solid #8f1eae69; background: white;
+    }
+    .bench-label {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      gap: .4em; padding: .14em .63em .2em; border-radius: 999px;
+      white-space: nowrap; font-size: .8rem; line-height: 1.1; font-weight: 700;
+    }
+    .play::before, .bench-label::before {
+      content: ""; width: 0; height: 0; border-style: solid;
+      border-width: .28em 0 .28em .45em; border-color: transparent transparent transparent currentColor;
+      margin-left: .1em;
+    }
+    .group { position: absolute; left: 1%; width: 98%; }
+    .legs { top: 31.13%; height: 19.85%; }
+    .pull { top: 55.15%; height: 16.7%; }
+    .push { top: 75.55%; height: 17.4%; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4%; height: 100%; }
+    .exercise { display: block; min-width: 0; position: relative; }
+    .play {
+      width: 1.22rem; height: 1.22rem; border-radius: 50%; font-size: .9rem;
+      position: absolute; right: .35rem; top: .24rem; pointer-events: none;
+    }
+    html:has(#video-dialog[open]) { overflow: hidden; }
+    #video-dialog {
+      width: min(26rem, calc(100vw - 1.25rem), max(17rem, calc(56.25dvh - 4.5rem)));
+      max-height: calc(100dvh - 1rem); padding: 0; border: 0; border-radius: 1rem;
+      color: var(--ink); background: white; box-shadow: 0 12px 60px #24112450;
+    }
+    #video-dialog::backdrop { background: #1b0e20b8; }
+    .player-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .85rem; }
+    .player-heading h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+    .player-heading button {
+      min-height: 44px; padding: .4rem .85rem; border: 0; border-radius: 999px;
+      background: #ffe6f5; color: var(--purple); font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .player-heading button:focus-visible, .player-footer a:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .player-screen { display: grid; place-items: center; width: 100%; aspect-ratio: 9 / 16; max-height: calc(100dvh - 8.5rem); background: #121013; }
+    .player-screen > video, .player-screen > iframe { display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
+    .player-screen p { padding: 1rem; color: white; text-align: center; }
+    .player-footer { margin: 0; padding: .7rem .9rem; text-align: center; }
+    .player-footer a { color: var(--purple); font-weight: 600; }
+    @media screen and (max-width: 640px) {
+      body { padding: 0; background: white; }
+      .poster { box-shadow: none; padding-bottom: .5rem; }
+      .poster-art { display: none; }
+      .hero { position: relative; padding-bottom: 13px; }
+      .mobile-art { display: block; width: 100%; height: auto; }
+      .bench { left: 31.5%; top: 50%; width: max(28%, 6.6rem); height: auto; bottom: 1px; transform: translateX(-50%); }
+      .bench-label { font-size: .76rem; }
+      .group { position: static; width: auto; height: auto; margin: .45rem .38rem 1rem; }
+      .section-title, .copy, .footer-copy {
+        position: static; width: auto; height: auto; margin: 0; clip-path: none; white-space: normal; overflow: visible;
+      }
+      .section-title {
+        display: inline-block; border-radius: 999px; padding: .36rem .75rem;
+        background: var(--pink); font-size: 1rem; line-height: 1.2;
+      }
+      .tiles { margin-top: .46rem; height: auto; gap: .25rem; }
+      .exercise {
+        display: grid; grid-template-rows: subgrid; grid-row: span 3;
+        justify-items: center; align-items: start; text-align: center; row-gap: .22rem;
+        padding: .38rem .1rem .5rem;
+      }
+      .copy { display: contents; }
+      .name { align-self: end; font-size: .98rem; font-weight: 750; line-height: 1.14; }
+      .equipment { font-size: .82rem; line-height: 1.15; font-weight: 600; }
+      .drawing {
+        display: block; align-self: center; width: 95%; height: clamp(74px, 20vw, 115px);
+        object-fit: contain; margin-top: .35rem;
+      }
+      .play { top: auto; right: .12rem; bottom: .08rem; width: 1.08rem; height: 1.08rem; font-size: .74rem; }
+      .footer-copy {
+        margin: .23rem .45rem 0; padding: .58rem .75rem; border-radius: 1.25rem;
+        background: var(--pink); text-align: center; font-weight: 700; font-size: .92rem; line-height: 1.28;
+      }
+      .footer-copy p { margin: 0; }
+      .footer-copy p + p { margin-top: .18rem; }
+    }
+    @media print {
+      body { padding: 0; background: white; }
+      .poster { width: 100%; max-width: none; box-shadow: none; }
+      .play, .bench-label { display: none; }
+    }
+  </style>
+  <script src="video-links.js" defer></script>
+</head>
+<body>
+  <main class="poster">
+    <img class="poster-art" src="assets/poster.webp" width="1415" height="2000" alt="">
+    <header class="hero">
+      <img class="mobile-art" src="assets/header.webp" width="1100" height="407" alt="">
+      <h1 class="accessible">Exercises</h1>
+      <p class="accessible">Mission get mum hench</p>
+      <p class="accessible">You’re doing great and we are really proud of you. Keep it up!</p>
+      <a class="video-link bench" data-video="bench-setup" href="../Edited%20videos/00%20-%20Weight%20bench%20setup.mp4" aria-label="Watch weight bench setup">
+        <span class="bench-label" aria-hidden="true">Bench setup</span>
+      </a>
+    </header>
+    <section class="group legs" aria-labelledby="leg-heading">
+      <h2 class="section-title" id="leg-heading">Leg exercises</h2>
+      <div class="tiles">
+        <a class="video-link exercise" data-video="leg-curls" href="../Edited%20videos/01%20-%20Leg%20curls.mp4">
+          <span class="copy"><span class="name">Leg curls</span> <span class="equipment">(bench &amp; resistance band)</span></span>
+          <img class="drawing" src="assets/01.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="leg-extensions" href="../Edited%20videos/02%20-%20Leg%20extensions.mp4">
+          <span class="copy"><span class="name">Leg extensions</span> <span class="equipment">(bench &amp; resistance band)</span></span>
+          <img class="drawing" src="assets/02.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="hip-thrusts" href="../Edited%20videos/03%20-%20Hip%20thrusts.mp4">
+          <span class="copy"><span class="name">Hip thrusts</span> <span class="equipment">(bench &amp; dumbbells)</span></span>
+          <img class="drawing" src="assets/03.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <section class="group pull" aria-labelledby="pull-heading">
+      <h2 class="section-title" id="pull-heading">Pull exercises</h2>
+      <div class="tiles">
+        <a class="video-link exercise" data-video="single-arm-row" href="../Edited%20videos/04%20-%20Single%20arm%20row.mp4">
+          <span class="copy"><span class="name">Single arm row</span> <span class="equipment">(bench &amp; dumbbells)</span></span>
+          <img class="drawing" src="assets/04.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="upright-row" href="../Edited%20videos/05%20-%20Upright%20row.mp4">
+          <span class="copy"><span class="name">Upright row</span> <span class="equipment">(Dumbbells)</span></span>
+          <img class="drawing" src="assets/05.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="lat-pull-downs" href="../Edited%20videos/06%20-%20Lat%20pull%20downs.mp4">
+          <span class="copy"><span class="name">Lat pull downs</span> <span class="equipment">(door &amp; resistance bands)</span></span>
+          <img class="drawing" src="assets/06.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <section class="group push" aria-labelledby="push-heading">
+      <h2 class="section-title" id="push-heading">Push exercises</h2>
+      <div class="tiles">
+        <a class="video-link exercise" data-video="flat-db-fly" href="../Edited%20videos/07%20-%20Flat%20DB%20fly.mp4">
+          <span class="copy"><span class="name">Flat DB fly</span> <span class="equipment">(bench &amp; dumbbells)</span></span>
+          <img class="drawing" src="assets/07.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="shoulder-press" href="../Edited%20videos/08%20-%20Shoulder%20press.mp4">
+          <span class="copy"><span class="name">Shoulder press</span> <span class="equipment">(bench &amp; dumbbells)</span></span>
+          <img class="drawing" src="assets/08.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="video-link exercise" data-video="incline-db-press" href="../Edited%20videos/09%20-%20Incline%20DB%20press.mp4">
+          <span class="copy"><span class="name">Incline DB press</span> <span class="equipment">(bench &amp; dumbbells)</span></span>
+          <img class="drawing" src="assets/09.webp" alt=""><span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <footer class="footer-copy">
+      <p>A few examples of exercises you can add into your routine with your new kit!</p>
+      <p>For a quick workout choose one exercise from each row, if you have more time choose two.</p>
+    </footer>
+  </main>
+  <dialog id="video-dialog" aria-labelledby="player-title">
+    <header class="player-heading">
+      <h2 id="player-title">Video</h2>
+      <button id="close-player" type="button" autofocus>Close</button>
+    </header>
+    <div class="player-screen" id="player-screen"></div>
+    <p class="player-footer"><a id="youtube-link" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </dialog>
+</body>
+</html>
